@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buyer Dashboard - AgriCycle</title>
+  <link rel="stylesheet" href="buyer.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">🌱 AgriCycle</div>
+    <nav>
+      <a href="buyer-dashboard.html" class="active">Dashboard</a>
+      <a href="#">Marketplace</a>
+      <a href="#">Orders</a>
+      <a href="#">Profile</a>
+      <a href="buyer-login.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Buyer Dashboard</h1>
+    <p class="sub">Welcome back, Buyer. Here is your order summary.</p>
+
+    <section class="stats">
+      <div class="stat"><b>12</b><span>Total requests</span></div>
+      <div class="stat"><b>3</b><span>Pending requests</span></div>
+      <div class="stat"><b>8</b><span>Orders received</span></div>
+      <div class="stat"><b>4</b><span>Saved listings</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>My recent requests</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Waste type</th><th>Quantity</th><th>Farmer location</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rice husk</td><td>200 kg</td><td>Pune</td><td><span class="badge ok">Approved</span></td></tr>
+            <tr><td>Sugarcane bagasse</td><td>500 kg</td><td>Satara</td><td><span class="badge wait">Request pending</span></td></tr>
+            <tr><td>Wheat straw</td><td>350 kg</td><td>Nashik</td><td><span class="badge done">Delivered</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="btn" href="#">+ Browse marketplace</a>
+    </section>
+  </main>
+
+</body>
+</html>
