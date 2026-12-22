@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriCycle Farmer Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2><span>✳</span> AgriCycle</h2>
+        <small>GROW MORE. WASTE LESS.</small>
+
+        <hr>
+
+        <p class="heading">WORKSPACE</p>
+
+        <nav>
+            <a class="active" href="#">⌂ Overview</a>
+            <a href="#">▦ Marketplace</a>
+            <a href="#">⌖ Nearby waste</a>
+            <a href="#">▤ My listings</a>
+            <a href="#">↗ My requests</a>
+            <a href="#">◷ Orders & updates</a>
+            <a href="#">♙ Profile</a>
+            <a href="#">⚙ Admin</a>
+        </nav>
+
+        <p class="heading support">SUPPORT</p>
+
+        <a href="#" class="help">ⓘ Help & guidance</a>
+
+        <div class="bottom">
+            <p>Growing circular together</p>
+            <button>↪ Sign out</button>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <h4>Farmer dashboard</h4>
+
+            <p>A better use for every harvest</p>
+
+            <button class="account">🟢 My account</button>
+
+        </header>
+
+
+        <section class="content">
+
+            <div class="welcome">
+
+                <div>
+                    <h1>Good morning, {{ farmer.full_name if farmer else 'Farmer' }} 👋</h1>
+                    <p>Here is what is happening on your farm today.</p>
+                </div>
+
+                <button class="add-button">＋ Add waste</button>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="stats">
+
+                <div class="card">
+                    <p>Total waste</p>
+                    <h2>{{ stats.total_waste }}</h2>
+                    <span>Across 8 listings</span>
+                </div>
+
+                <div class="card">
+                    <p>Available waste</p>
+                    <h2>{{ stats.available_waste }}</h2>
+                    <span>Ready for reuse</span>
+                </div>
+
+                <div class="card">
+                    <p>Pending requests</p>
+                    <h2>{{ stats.pending_requests }}</h2>
+                    <span>2 need your response</span>
+                </div>
+
+                <div class="card">
+                    <p>Completed orders</p>
+                    <h2>{{ stats.completed_orders }}</h2>
+                    <span>A growing impact</span>
+                </div>
+
+            </div>
+
+
+            <!-- Recent Activity -->
+            <div class="dashboard-bottom">
+
+                <div class="activity">
+
+                    <h3>Recent activity</h3>
+                    <p>Your latest listings and requests</p>
+
+                    {% for item in activities %}
+
+                    <div class="activity-item">
+
+                        <div class="dot"></div>
+
+                        <div class="activity-info">
+                            <h4>{{ item.title }}</h4>
+                            <p>{{ item.description }}</p>
+                        </div>
+
+                        <a href="#">{{ item.action }} →</a>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Right Card -->
+                <div class="right-section">
+
+                    <div class="value-card">
+
+                        <h3>Your waste has value</h3>
+
+                        <p>
+                            Add a listing so nearby buyers can
+                            find and reuse your materials.
+                        </p>
+
+                        <button class="create-button">
+                            Create a listing →
+                        </button>
+
+                    </div>
+
+                    <a href="#" class="listing-link">
+                        View my listings →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
