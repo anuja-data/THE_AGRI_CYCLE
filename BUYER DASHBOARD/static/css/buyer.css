@@ -1,0 +1,297 @@
+/* Basic Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f3;
+    color: #193526;
+}
+
+/* Main Container */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #123b29;
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    font-size: 10px;
+    color: #b5cbbd;
+    margin-bottom: 40px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #9bb7a5;
+    margin: 10px 10px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #d4e3d9;
+    padding: 12px 10px;
+    font-size: 13px;
+    border-radius: 7px;
+    margin-bottom: 5px;
+}
+
+.sidebar a:hover,
+.sidebar .active {
+    background: #326c49;
+    color: white;
+}
+
+.support {
+    margin-top: 30px;
+}
+
+.bottom {
+    margin-top: auto;
+    border-top: 1px solid #42634f;
+    padding-top: 20px;
+}
+
+.bottom p {
+    font-size: 11px;
+    margin-bottom: 15px;
+    color: #b5cbbd;
+}
+
+.bottom a {
+    display: block;
+    background: #285c3e;
+}
+
+/* Main Area */
+.main {
+    flex: 1;
+}
+
+/* Navbar */
+.navbar {
+    background: white;
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar h3 {
+    font-size: 16px;
+}
+
+.navbar span {
+    font-size: 12px;
+    color: #87958b;
+}
+
+.account {
+    background: #edf5ed;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    color: #234d35;
+}
+
+/* Content */
+.content {
+    padding: 35px;
+}
+
+/* Welcome Section */
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #829187;
+    font-size: 14px;
+}
+
+.browse {
+    background: #21834d;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Statistics Cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 45px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #849188;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.stat-card small {
+    color: #348453;
+    font-size: 12px;
+}
+
+/* Recommended Section */
+.recommended h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.recommended > p {
+    color: #89968e;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* Product Cards */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-info {
+    padding: 10px 5px 5px;
+}
+
+.product-info h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.product-info h4 {
+    color: #27834c;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    color: #89968e;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.product-info button {
+    width: 100%;
+    padding: 13px;
+    background: #edf5eb;
+    color: #267343;
+    border: none;
+    border-radius: 7px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.product-info button:hover {
+    background: #dcebdd;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar a {
+        display: inline-block;
+    }
+
+    .bottom {
+        margin-top: 15px;
+    }
+
+    .navbar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .stats,
+    .products {
+        grid-template-columns: 1fr;
+    }
+}

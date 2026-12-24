@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AgriCycle Buyer Dashboard</title>
+    <!-- <link rel="stylesheet" href="buyer.css"> -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/buyer.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>🌿 AgriCycle</h2>
+        <p class="tagline">GROW MORE, WASTE LESS.</p>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <a href="#" class="active">⌂ &nbsp; Overview</a>
+        <a href="#">▦ &nbsp; Marketplace</a>
+        <a href="#">♧ &nbsp; Nearby Waste</a>
+        <a href="#">▣ &nbsp; My Listings</a>
+        <a href="#">➤ &nbsp; My Requests</a>
+        <a href="#">◷ &nbsp; Orders & Updates</a>
+        <a href="#">♙ &nbsp; Profile</a>
+        <a href="#">⚙ &nbsp; Admin</a>
+
+        <p class="menu-title support">SUPPORT</p>
+        <a href="#">ⓘ &nbsp; Help & Guidance</a>
+
+        <div class="bottom">
+            <p>Growing circular together</p>
+            <a href="#">↪ &nbsp; Sign out</a>
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Top Navbar -->
+        <div class="navbar">
+            <h3>Buyer Dashboard</h3>
+            <span>A better use for every harvest</span>
+            <button class="account">🟢 My Account</button>
+        </div>
+
+
+        <!-- Dashboard Content -->
+        <div class="content">
+
+            <div class="welcome">
+                <div>
+                    <h1>Welcome back, Green Earth</h1>
+                    <p>Find useful agricultural materials near you.</p>
+                </div>
+
+                <button class="browse">Browse Marketplace</button>
+            </div>
+
+
+            <!-- Dashboard Cards -->
+            <div class="stats">
+
+                <div class="stat-card">
+                    <p>Available Waste</p>
+                    <h2>128</h2>
+                    <small>Across the marketplace</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Nearby Waste</p>
+                    <h2>24</h2>
+                    <small>Within 25 km</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>My Requests</p>
+                    <h2>03</h2>
+                    <small>1 awaiting response</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>My Orders</p>
+                    <h2>08</h2>
+                    <small>2 in progress</small>
+                </div>
+
+            </div>
+
+
+            <!-- Recommended Section -->
+            <div class="recommended">
+
+                <h2>Recommended for you</h2>
+                <p>Available materials from farmers near you</p>
+
+                <div class="products">
+
+                    <!-- Product 1 -->
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" alt="Rice straw">
+
+                        <div class="product-info">
+                            <h3>Rice Straw</h3>
+                            <h4>₹ 4 / kg</h4>
+                            <p>📍 Pune • 8 km</p>
+                            <button>View Details →</button>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product 2 -->
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600" alt="Corn stalks">
+
+                        <div class="product-info">
+                            <h3>Corn Stalks</h3>
+                            <h4>₹ 3 / kg</h4>
+                            <p>📍 Nashik • 14 km</p>
+                            <button>View Details →</button>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product 3 -->
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=600" alt="Rice husk">
+
+                        <div class="product-info">
+                            <h3>Rice Husk</h3>
+                            <h4>₹ 5 / kg</h4>
+                            <p>📍 Pune • 20 km</p>
+                            <button>View Details →</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
