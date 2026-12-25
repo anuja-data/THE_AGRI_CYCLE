@@ -1,0 +1,278 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f9f5;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 200px;
+    background: #073c29;
+    color: white;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.sidebar small {
+    font-size: 9px;
+    color: #b8d2c1;
+    margin-bottom: 35px;
+}
+
+.sidebar h5 {
+    font-size: 10px;
+    color: #9bb9a7;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #dce9df;
+    padding: 11px 8px;
+    font-size: 12px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #356d4e;
+}
+
+.support {
+    margin-top: 25px;
+}
+
+.logout {
+    margin-top: auto;
+    font-size: 11px;
+}
+
+.logout p {
+    margin-bottom: 15px;
+    color: #b8d2c1;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 20px 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5eee5;
+    font-size: 13px;
+}
+
+header button {
+    background: #eaf3e9;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 20px;
+}
+
+.heading {
+    margin: 25px 0;
+}
+
+.heading h2 {
+    font-size: 23px;
+    color: #193c2c;
+}
+
+.heading p {
+    font-size: 12px;
+    color: #849187;
+    margin-top: 5px;
+}
+
+.content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Form */
+
+.form-box {
+    background: white;
+    padding: 25px;
+    width: 68%;
+    min-height: 380px;
+    border-radius: 5px;
+}
+
+.form-box h3,
+.profile-card h3 {
+    color: #193c2c;
+    font-size: 16px;
+}
+
+.form-box > p {
+    color: #89958d;
+    font-size: 11px;
+    margin-top: 5px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #394d40;
+}
+
+.input-group input {
+    padding: 12px;
+    border: 1px solid #dce5dc;
+    border-radius: 5px;
+    outline: none;
+    font-size: 12px;
+    width: 100%;
+}
+
+.input-group input:focus {
+    border-color: #27794a;
+}
+
+.account-type {
+    margin-top: 25px;
+}
+
+.account-type label {
+    font-size: 10px;
+    color: #8b968e;
+}
+
+.account-type h4 {
+    margin-top: 7px;
+    font-size: 13px;
+    color: #193c2c;
+}
+
+.save-btn {
+    background: #26794b;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 5px;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #185d37;
+}
+
+/* Profile Card */
+
+.profile-card {
+    width: 30%;
+    background: #edf5ec;
+    padding: 22px;
+    border-radius: 5px;
+}
+
+.profile-card p {
+    font-size: 12px;
+    color: #748176;
+    line-height: 20px;
+    margin: 15px 0;
+}
+
+.verified {
+    font-size: 11px;
+    color: #26794b;
+    margin-top: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        width: 150px;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .form-box,
+    .profile-card {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.account-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.account-content {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 12px;
+    position: relative;
+}
+
+.account-content h2 {
+    margin-bottom: 10px;
+}
+
+.account-details {
+    margin-top: 20px;
+    line-height: 2;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+}
