@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriCycle - User Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>🌱 AgriCycle</h2>
+            <small>GROW MORE, WASTE LESS.</small>
+
+            <h5>WORKSPACE</h5>
+
+            <a href="#">⌂ &nbsp; Overview</a>
+            <a href="#">▣ &nbsp; Marketplace</a>
+            <a href="#">♧ &nbsp; Nearby waste</a>
+            <a href="#">▤ &nbsp; My listings</a>
+            <a href="#">♧ &nbsp; My requests</a>
+            <a href="#">◷ &nbsp; Orders & updates</a>
+            <a href="{{ url_for('profile') }}" class="active">♙ &nbsp; Profile</a>
+            <a href="#">⚙ &nbsp; Admin</a>
+
+            <div class="support">
+                <h5>SUPPORT</h5>
+                <a href="#">? &nbsp; Help & guidance</a>
+            </div>
+
+            <div class="logout">
+                <p>Growing circular together</p>
+                <a href="#">↪ &nbsp; Sign out</a>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <span>User profile</span>
+<button type="button" onclick="openAccount()">♥ My Account</button>            </header>
+
+            <section class="heading">
+                <h2>My profile</h2>
+                <p>Keep your contact details up to date.</p>
+            </section>
+
+            <div class="content">
+
+                <div class="form-box">
+
+                    <h3>Personal information</h3>
+                    <p>These details help others contact you.</p>
+
+                    <form method="POST" action="{{ url_for('profile') }}">
+
+                        <div class="form-grid">
+
+                            <!-- Full Name -->
+                            <div class="input-group">
+
+                                <label>Full name</label>
+
+                                <input type="text"
+                                       name="full_name"
+                                       placeholder="Enter your full name"
+                                       pattern="[A-Za-z ]{2,100}"
+                                       maxlength="100"
+                                       title="Enter a valid name using letters and spaces."
+                                       required>
+
+                            </div>
+
+                            <!-- Email -->
+                            <div class="input-group">
+
+                                <label>Email address</label>
+
+                                <input type="email"
+                                       name="email"
+                                       placeholder="Enter your email"
+                                       maxlength="100"
+                                       required>
+
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="input-group">
+
+                                <label>Phone number</label>
+
+                                <input type="tel"
+                                       name="phone"
+                                       placeholder="Enter phone number"
+                                       pattern="[0-9]{10}"
+                                       maxlength="10"
+                                       title="Enter exactly 10 digits."
+                                       required>
+
+                            </div>
+
+                            <!-- Address -->
+                            <div class="input-group">
+
+                                <label>Address</label>
+
+                                <input type="text"
+                                       name="location"
+                                       placeholder="Enter your address"
+                                       minlength="5"
+                                       maxlength="150"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Account Type -->
+                        <div class="account-type">
+
+                            <label>ACCOUNT TYPE</label>
+                            <h4>Buyer</h4>
+
+                        </div>
+
+                        <!-- Save Button -->
+                        <button type="submit" class="save-btn">
+                            Save changes
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- Profile Card -->
+                <div class="profile-card">
+
+                    <h3>Your profile</h3>
+
+                    <p>
+                        A complete profile helps build trust
+                        with farmers and buyers.
+                    </p>
+
+                    <div class="verified">✓ Email address</div>
+                    <div class="verified">✓ Contact number</div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+    <!-- My Account Popup -->
+<div id="accountPopup" class="account-popup">
+
+    <div class="account-content">
+
+        <span class="close" onclick="closeAccount()">&times;</span>
+
+        <h2>My Account</h2>
+        <p>Your saved account information</p>
+
+        {% if buyer %}
+
+            <div class="account-details">
+                <p><strong>Full Name:</strong> {{ buyer.full_name }}</p>
+                <p><strong>Email:</strong> {{ buyer.email }}</p>
+                <p><strong>Phone:</strong> {{ buyer.phone }}</p>
+                <p><strong>Address:</strong> {{ buyer.location }}</p>
+                <p><strong>Account Type:</strong> Buyer</p>
+            </div>
+
+        {% else %}
+
+            <p>No account details found.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+function openAccount() {
+    document.getElementById("accountPopup").style.display = "flex";
+}
+
+function closeAccount() {
+    document.getElementById("accountPopup").style.display = "none";
+}
+
+</script>
+
+    <!-- Success and Error Popups -->
+    <script>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                alert({{ message | tojson }});
+
+            {% endfor %}
+
+        {% endwith %}
+
+    </script>
+
+</body>
+</html>
