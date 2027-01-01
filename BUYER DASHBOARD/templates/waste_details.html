@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ product.waste_type }} · Waste details
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ product.waste_type }}</h1>
+
+<p>
+    <a class="text-link" href="{{ url_for('marketplace') }}">
+        Marketplace
+    </a>
+    / {{ product.category }} / {{ product.waste_type }}
+</p>
+
+
+<div class="hero-detail">
+
+    <div>
+
+        {% if product.photo %}
+
+            <img src="{{ image_url(product.photo) }}"
+                 alt="{{ product.waste_type }}">
+
+        {% else %}
+
+            <div class="photo-placeholder" style="height:330px">
+                🌾
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <section class="panel">
+
+        <span class="badge">AVAILABLE NOW</span>
+
+        <h2 style="font-size:25px;margin-top:12px">
+            {{ product.waste_type }}
+        </h2>
+
+        <div class="price">
+            ₹ {{ product.price }} / kg
+        </div>
+
+        <p>
+            Useful agricultural material available for reuse.
+        </p>
+
+        <p>
+            <b>Quantity</b>
+            {{ product.quantity }} kg
+        </p>
+
+        <p>
+            <b>Location</b>
+            {{ product.location }}
+        </p>
+
+        <p>
+            <b>Listed by</b>
+            {{ product.farmer_name }}
+        </p>
+
+        <p>
+            <b>Contact</b>
+            {{ product.farmer_phone or 'Available after request' }}
+        </p>
+
+        <a class="btn"
+           href="{{ url_for('request_waste', listing_id=product.listing_id) }}">
+            Request this waste →
+        </a>
+
+    </section>
+
+</div>
+
+
+<h2 style="margin-top:25px">Ideas for reuse</h2>
+
+<p>Practical ways to give this material a second life.</p>
+
+
+<div class="idea-grid">
+
+    <div class="idea">
+        <h3>♧ Composting</h3>
+        <p>
+            Mix with green waste to make nutrient-rich compost.
+        </p>
+    </div>
+
+    <div class="idea">
+        <h3>✳ Mulching</h3>
+        <p>
+            Cover soil to retain moisture and reduce weeds.
+        </p>
+    </div>
+
+    <div class="idea">
+        <h3>◉ Biomass production</h3>
+        <p>
+            Use as feedstock for clean energy and fuel production.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}
