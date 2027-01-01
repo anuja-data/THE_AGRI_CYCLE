@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Waste marketplace{% endblock %}
+
+{% block content %}
+
+<h1>Waste marketplace</h1>
+<p>Discover useful materials from farms and growers.</p>
+
+<form class="filters">
+
+    <input type="text" name="search"
+           placeholder="⌕ Search by waste name or location"
+           value="{{ filters.search }}">
+
+    <select name="category">
+        <option value="">All categories</option>
+
+        {% for c in categories %}
+        <option value="{{ c.category }}"
+        {% if filters.category == c.category %}selected{% endif %}>
+            {{ c.category }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <input type="text" name="location"
+           placeholder="Any location"
+           value="{{ filters.location }}">
+
+    <select name="sort">
+        <option value="newest">Sort: Newest</option>
+        <option value="price_low"
+        {% if filters.sort == 'price_low' %}selected{% endif %}>
+            Price: low to high
+        </option>
+
+        <option value="price_high"
+        {% if filters.sort == 'price_high' %}selected{% endif %}>
+            Price: high to low
+        </option>
+    </select>
+
+    <button class="btn">Search</button>
+
+</form>
+
+
+<div class="panel-head">
+    <h2>Available near you</h2>
+    <span class="muted">Showing {{ products|length }} listings</span>
+</div>
+
+
+<div class="cards">
+
+    {% for p in products %}
+
+    <article class="product">
+
+        {% if p.photo %}
+            <img src="{{ image_url(p.photo) }}"
+                 alt="{{ p.waste_type }}">
+        {% else %}
+            <div class="photo-placeholder">🌾</div>
+        {% endif %}
+
+        <div class="product-body">
+
+            <h3>{{ p.waste_type }}</h3>
+
+            <b>₹ {{ p.price }} / kg</b>
+
+            <p>
+                ⌖ {{ p.location }} ·
+                {{ p.quantity }} kg available
+            </p>
+
+            <a class="soft-btn"
+               href="{{ url_for('waste_details', listing_id=p.listing_id) }}">
+                View details →
+            </a>
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <div class="empty">
+        No matching waste listings found.
+        Try clearing your filters.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
