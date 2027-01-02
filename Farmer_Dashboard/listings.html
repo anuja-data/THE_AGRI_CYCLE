@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Manage agricultural waste
+{% endblock %}
+
+{% block content %}
+
+<h1>Add & manage waste</h1>
+<p>Share materials that can be put to better use.</p>
+
+<div class="detail-grid">
+
+    <!-- Add New Listing Form -->
+    <form class="panel"
+          method="post"
+          enctype="multipart/form-data"
+          id="listingForm">
+
+        <h2>Add a new listing</h2>
+
+        <div class="form-grid">
+
+            <label>
+                Waste name
+                <input
+                    type="text"
+                    name="waste_type"
+                    placeholder="e.g. Rice straw"
+                    required
+                    maxlength="100"
+                >
+            </label>
+
+            <label>
+                Category
+                <select name="category">
+                    <option>Crop residue</option>
+                    <option>Husk</option>
+                    <option>Bagasse</option>
+                    <option>Organic waste</option>
+                    <option>Other</option>
+                </select>
+            </label>
+
+            <label>
+                Quantity (kg)
+                <input
+                    type="number"
+                    name="quantity"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </label>
+
+            <label>
+                Price (₹ / kg)
+                <input
+                    type="number"
+                    name="price"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+            </label>
+
+            <label>
+                Location
+                <input
+                    type="text"
+                    name="location"
+                    value="{{ logged_user.location }}"
+                    required
+                    minlength="3"
+                    maxlength="150"
+                >
+            </label>
+
+            <label>
+                Add a photo
+                <input
+                    type="file"
+                    name="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+
+                <small class="muted">
+                    JPG, PNG or WEBP · Max 5 MB
+                </small>
+            </label>
+
+        </div>
+
+        <!-- Hidden Location Coordinates -->
+        <input type="hidden" name="latitude">
+        <input type="hidden" name="longitude">
+
+        <p class="muted">
+            Allow location access in your browser to help buyers
+            calculate nearby distance. Location is optional;
+            your address is used as a fallback.
+        </p>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">
+                Publish listing →
+            </button>
+        </div>
+
+    </form>
+
+    <!-- My Listings Section -->
+    <aside class="panel">
+
+        <div class="panel-head">
+            <h2>My listings</h2>
+
+            <span class="badge">
+                {{ rows|length }} total
+            </span>
+        </div>
+
+        {% for r in rows %}
+
+        <div class="row">
+
+            <div>
+                <b>{{ r.waste_type }}</b>
+
+                <p>
+                    {{ r.quantity }} kg · ₹{{ r.price }}/kg
+                </p>
+
+                <span class="badge">
+                    {{ r.status }}
+                </span>
+            </div>
+
+            <div class="actions">
+
+                <!-- Edit Listing -->
+                <a href="{{ url_for('edit_listing', listing_id=r.listing_id) }}">
+                    Edit
+                </a>
+
+                <!-- Delete Listing -->
+                <form
+                    method="post"
+                    action="{{ url_for('delete_listing', listing_id=r.listing_id) }}"
+                    onsubmit="return confirm('Remove this listing from marketplace?')"
+                >
+                    <button type="submit">
+                        Delete
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No listings yet.</p>
+
+        {% endfor %}
+
+    </aside>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+    // Automatically Get User's Current Location
+
+    if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(
+
+            function (position) {
+
+                document.querySelector('[name=latitude]').value =
+                    position.coords.latitude;
+
+                document.querySelector('[name=longitude]').value =
+                    position.coords.longitude;
+
+            },
+
+            function () {
+                // Location permission denied or unavailable.
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 8000
+            }
+
+        );
+
+    }
+
+</script>
+
+{% endblock %}
